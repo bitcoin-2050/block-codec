@@ -1,0 +1,77 @@
+[package]
+name = "bitcoin2050-block-codec"
+version = "1.0.0"
+description = "Packs a Bitcoin block into fewer bytes, and gives the exact same block back."
+authors = ["Mounir R'Quiba"]
+edition = "2024"
+rust-version = "1.89"
+license = "Apache-2.0"
+homepage = "https://bitcoin2050.org"
+repository = "https://github.com/bitcoin-2050/block-codec"
+readme = "README.md"
+keywords = ["bitcoin", "block", "compression", "codec", "storage"]
+categories = ["cryptography::cryptocurrencies", "compression", "encoding"]
+# The files under `tests` are those that the unit tests read.
+include = [
+    "/src/**",
+    "/tests/data/large-window.*",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/LICENSE",
+    "/NOTICE",
+]
+
+[dependencies]
+# Numbers, amounts and output scripts in few bytes, and the streams that hold them.
+bitcoin2050-compact-encoding = "1.0.0"
+# Reads the block in place, and hashes its transactions.
+bitcoin2050-primitives = "1.0.0"
+# Compresses a stored block, once packed.
+bitcoin2050-zstd = "1.0.0"
+# XXH3, the checksum of a stored block, on the vectors of the processor; XXH64, that of the records of the
+# first version, and of the txids of a positioned block.
+twox-hash = { version = "2", default-features = false, features = ["std", "xxhash3_64", "xxhash64"] }
+
+[dev-dependencies]
+# The C library, the usual way to make a block smaller, for the comparison.
+zstd = { version = "=0.13.6", default-features = false }
+
+[[bench]]
+name = "comparison"
+harness = false
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unused_must_use = "deny"
+unused_qualifications = "warn"
+unreachable_pub = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Errors are never swallowed, and external data never panics the process.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+let_underscore_must_use = "deny"
+indexing_slicing = "warn"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+min_ident_chars = "warn"
+too_many_lines = "warn"
+cognitive_complexity = "warn"
+nonminimal_bool = "warn"
+allow_attributes_without_reason = "warn"
+shadow_unrelated = "warn"
+# A new variant of an enum is handled where it is matched, never lost in a `_`.
+wildcard_enum_match_arm = "warn"
+
+[profile.bench]
+lto = "fat"
+codegen-units = 1
+
+# The fuzz targets are a workspace of their own: they build with nightly and sanitizers.
+[workspace]
+members = ["."]
+exclude = ["fuzz"]
