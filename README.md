@@ -1,5 +1,7 @@
 # bitcoin2050-block-codec
 
+[![tests](https://github.com/bitcoin-2050/block-codec/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/bitcoin-2050/block-codec/actions/workflows/tests.yml) [![crates.io](https://img.shields.io/crates/v/bitcoin2050-block-codec)](https://crates.io/crates/bitcoin2050-block-codec) [![docs.rs](https://img.shields.io/docsrs/bitcoin2050-block-codec)](https://docs.rs/bitcoin2050-block-codec) [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/bitcoin-2050/block-codec/blob/main/LICENSE)
+
 ![bitcoin2050-block-codec packs two blocks of 2.53 MB into 1.74 MB, and gives the exact same blocks back.](https://bitcoin2050.org/pictures/block-codec/cover.svg)
 
 This crate makes a Bitcoin block smaller, and gives the exact same block back. Use it when you keep many blocks: a node, an explorer, an indexer, an archive.
